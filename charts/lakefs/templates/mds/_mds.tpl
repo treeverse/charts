@@ -110,6 +110,9 @@ vars from `lakefs.sharedSecretEnv`.
 */}}
 {{- define "mds.env" -}}
 env:
+  # 90% of memory limit; empty disables it
+  - name: GOMEMLIMIT
+    value: {{ include "lakefs.goMemLimit" .Values.mds.resources | quote }}
   {{- include "lakefs.sharedSecretEnv" . | nindent 2 }}
   {{- with .Values.mds.extraEnvVars }}
   {{- toYaml . | nindent 2 }}

@@ -34,8 +34,10 @@ spec:
           ports:
             - containerPort: {{ .Values.replication.port }}
               protocol: TCP
-          {{- if or .Values.replication.extraEnvVars .Values.replication.extraEnvVarsSecret }}
           env:
+            # 90% of memory limit; empty disables it
+            - name: GOMEMLIMIT
+              value: {{ include "lakefs.goMemLimit" .Values.replication.resources | quote }}
             {{- with .Values.replication.extraEnvVars }}
             {{- toYaml . | nindent 12 }}
             {{- end }}
@@ -56,7 +58,6 @@ spec:
                   name: {{ .Values.replication.extraEnvVarsSecret }}
                   key: auth_encrypt_secret_key
             {{- end }}
-          {{- end }}
           volumeMounts:
             - name: config
               mountPath: /etc/replication

@@ -1,5 +1,10 @@
 {{- define "lakefs.env" -}}
 env:
+  {{- if .lakefsServer }}
+  # 90% of memory limit; empty disables it
+  - name: GOMEMLIMIT
+    value: {{ include "lakefs.goMemLimit" .Values.resources | quote }}
+  {{- end }}
   {{- include "lakefs.sharedSecretEnv" . | nindent 2 }}
   {{- if (.Values.enterprise).enabled}}
   - name: LAKEFS_USAGE_REPORT_ENABLED

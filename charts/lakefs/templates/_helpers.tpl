@@ -188,3 +188,27 @@ changes. Tokens in existingSecret are not visible to the chart.
 checksum/scim-tokens: {{ include "lakefs.scimTokens" . | sha256sum }}
 {{- end }}
 {{- end }}
+
+{{/*
+GOMEMLIMIT as 90% of the given resources' memory limit, in MiB; empty when no limit.
+*/}}
+{{- define "lakefs.goMemLimit" -}}
+{{- $res := . | default dict -}}
+{{- $lim := dig "limits" "memory" "" $res -}}
+{{- if $lim -}}
+{{- $bytes := 0.0 -}}
+{{- if or (kindIs "float64" $lim) (kindIs "int64" $lim) (kindIs "int" $lim) -}}
+{{- $bytes = float64 $lim -}}
+{{- else -}}
+{{- $s := toString $lim -}}
+{{- $num := regexFind "^[0-9]+(\\.[0-9]+)?" $s -}}
+{{- $unit := trimPrefix $num $s -}}
+{{- $mult := dict "" 1.0 "k" 1e3 "M" 1e6 "G" 1e9 "T" 1e12 "Ki" 1024.0 "Mi" 1048576.0 "Gi" 1073741824.0 "Ti" 1099511627776.0 -}}
+{{- if or (not $num) (not (hasKey $mult $unit)) -}}
+{{- fail (printf "cannot derive GOMEMLIMIT from memory limit %q" $s) -}}
+{{- end -}}
+{{- $bytes = mulf (float64 $num) (get $mult $unit) -}}
+{{- end -}}
+{{- printf "%dMiB" (int64 (floor (divf (mulf $bytes 0.9) 1048576.0))) -}}
+{{- end -}}
+{{- end -}}
