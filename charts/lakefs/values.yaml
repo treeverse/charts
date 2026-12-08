@@ -227,8 +227,7 @@ mds:
   # when rolling back to the standalone MDS image.
   config:
     metadata_search:
-      # Required: the lakeFS server URL, e.g. https://lakefs.example.com.
-      lakefs_endpoint: ""
+      lakefs_endpoint: "https://lakefs.example.com"
       # period: 60s
       # concurrency: 25
       # max_commits: 1000

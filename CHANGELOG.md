@@ -2,7 +2,7 @@
 
 # 1.16.5
 :bug: Bugs fixed:
-- MDS: the default `mds.config` no longer sets example `access_key_id` and `secret_key`, which Helm merged into user values and made every sync cycle fail to authenticate; `lakefs_endpoint` replaces the deprecated `lakefs_mds_endpoint` and must be set
+- MDS: the default `mds.config` no longer sets example `access_key_id` and `secret_key`, which Helm merged into user values and made every sync cycle fail to authenticate; `lakefs_endpoint` replaces the deprecated `lakefs_mds_endpoint`
 
 # 1.16.4
 :new: What's new:
