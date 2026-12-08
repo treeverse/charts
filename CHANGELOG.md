@@ -1,5 +1,9 @@
 # Changelog
 
+# 1.16.4
+:new: What's new:
+- Update lakeFS Enterprise version to [1.114.0](https://docs.lakefs.io/releases/lakefs-enterprise/1.114.0/)
+
 # 1.16.3
 :new: What's new:
 - Update lakeFS Enterprise version to [1.113.0](https://docs.lakefs.io/releases/lakefs-enterprise/1.113.0/)
