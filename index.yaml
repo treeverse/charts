@@ -420,6 +420,23 @@ entries:
   lakefs:
   - apiVersion: v2
     appVersion: 1.123.0
+    created: "2026-12-09T09:51:25.915214988Z"
+    description: A Helm chart for running LakeFS on Kubernetes
+    digest: b520d5780010d4cd14492e5efba8fad4f0f1749865c8011f544f9aad17326ea9
+    home: https://lakefs.io
+    icon: https://lakefs.io/wp-content/uploads/2020/07/lake-fs-color-2.svg
+    maintainers:
+    - email: services@treeverse.io
+      name: treeverse
+    name: lakefs
+    sources:
+    - https://github.com/treeverse/lakeFS
+    type: application
+    urls:
+    - https://github.com/treeverse/charts/releases/download/lakefs-1.16.5/lakefs-1.16.5.tgz
+    version: 1.16.5
+  - apiVersion: v2
+    appVersion: 1.123.0
     created: "2026-12-08T05:41:37.930583522Z"
     description: A Helm chart for running LakeFS on Kubernetes
     digest: 7a3c4efcc1080acfc4926e8db074d0bfd91caa722470a4493a5685007a796369
@@ -6521,4 +6538,4 @@ entries:
     urls:
     - https://github.com/treeverse/charts/releases/download/lakefs-0.1.2/lakefs-0.1.2.tgz
     version: 0.1.2
-generated: "2026-12-08T05:41:37.931452869Z"
+generated: "2026-12-09T09:51:25.916591964Z"
