@@ -1,5 +1,9 @@
 # Changelog
 
+# 1.16.5
+:bug: Bugs fixed:
+- MDS: the default `mds.config` no longer sets example `access_key_id` and `secret_key`, which Helm merged into user values and made every sync cycle fail to authenticate; `lakefs_endpoint` replaces the deprecated `lakefs_mds_endpoint`
+
 # 1.16.4
 :new: What's new:
 - Update lakeFS Enterprise version to [1.114.0](https://docs.lakefs.io/releases/lakefs-enterprise/1.114.0/)
