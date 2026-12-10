@@ -2,6 +2,29 @@ apiVersion: v1
 entries:
   everest-lakefs-csi-driver:
   - apiVersion: v2
+    appVersion: 1.6.0
+    created: "2026-12-10T12:19:01.451443689Z"
+    description: A Helm chart for installing the Everest CSI Driver for lakeFS. This
+      CSI driver lets your Kubernetes applications access lakeFS data through a file
+      system interface.
+    digest: e796a3dee7246c1b14ff53d93f3b650ce4c77771c0a5cb6f7ed4ca489af1256a
+    home: https://github.com/treeverse/everest-lakefs-csi-driver
+    keywords:
+    - treeverse
+    - lakefs
+    - everest
+    - csi
+    kubeVersion: '>=1.30.0-0'
+    maintainers:
+    - name: Treeverse
+      url: https://github.com/treeverse/everest-lakefs-csi-driver
+    name: everest-lakefs-csi-driver
+    sources:
+    - https://github.com/treeverse/everest-lakefs-csi-driver
+    urls:
+    - https://github.com/treeverse/charts/releases/download/everest-lakefs-csi-driver-1.6.0/everest-lakefs-csi-driver-1.6.0.tgz
+    version: 1.6.0
+  - apiVersion: v2
     appVersion: 1.5.2
     created: "2026-10-22T11:10:21.23101481Z"
     description: A Helm chart for installing the Everest CSI Driver for lakeFS. This
@@ -6538,4 +6561,4 @@ entries:
     urls:
     - https://github.com/treeverse/charts/releases/download/lakefs-0.1.2/lakefs-0.1.2.tgz
     version: 0.1.2
-generated: "2026-12-09T09:51:25.916591964Z"
+generated: "2026-12-10T12:19:01.452107429Z"
