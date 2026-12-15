@@ -26,7 +26,7 @@ autoscaling:
 image:
   pullPolicy: IfNotPresent
   community:
-    tag: "1.88.0"
+    tag: "1.89.0"
   enterprise:
     tag: "1.115.0"
   privateRegistry:
@@ -227,6 +227,7 @@ mds:
   # when rolling back to the standalone MDS image.
   config:
     metadata_search:
+      # yamllint disable-line rule:comments
       lakefs_endpoint: ""  # e.g. https://lakefs.example.com
       # period: 60s
       # concurrency: 25
