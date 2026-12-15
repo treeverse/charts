@@ -28,7 +28,7 @@ image:
   community:
     tag: "1.89.0"
   enterprise:
-    tag: "1.115.0"
+    tag: "1.115.1"
   privateRegistry:
     # Optional. lakeFS Enterprise images are public, so no token is required.
     # Only needed when mirroring the images into your own private registry.
@@ -228,7 +228,7 @@ mds:
   config:
     metadata_search:
       # yamllint disable-line rule:comments
-      lakefs_endpoint: ""  # e.g. https://lakefs.example.com
+      lakefs_endpoint: "" # e.g. https://lakefs.example.com
       # period: 60s
       # concurrency: 25
       # max_commits: 1000

@@ -1,5 +1,9 @@
 # Changelog
 
+# 1.16.8
+:new: What's new:
+- Update lakeFS Enterprise version to [1.115.1](https://docs.lakefs.io/releases/lakefs-enterprise/1.115.1/)
+
 # 1.16.7
 :new: What's new:
 - Update lakeFS community version to [1.89.0](https://github.com/treeverse/lakeFS/releases/tag/v1.89.0)
