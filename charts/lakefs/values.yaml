@@ -384,8 +384,18 @@ auditLog:
     cronJob: false
     # Cron schedule for the CronJob (default: every hour).
     schedule: "0 * * * *"
-    # Snapshot retention in days (0 = no expiration).
-    retentionDays: 90
+    # Retention settings, each passed to `lakefs audit maintain` only when set
+    # (non-null); when unset, the audit_log config defaults in lakeFS apply.
+    # 0 is a valid value, so leave a key unset (null) rather than 0 to get the default.
+    # Requires lakeFS Enterprise 1.116.0 or later;
+    # on older images leave them unset and use extraArgs: ["--retention-days", "N"]
+    # for snapshot expiry. The old retentionDays key was removed and now fails.
+    # Drop audit records older than N days (0 keeps all; lakeFS default 90).
+    recordsRetentionDays: null
+    # Keep snapshots younger than N days (0 keeps none by age; lakeFS default 1).
+    snapshotsRetentionDays: null
+    # Keep at least the latest N snapshots (minimum 1; lakeFS default 1).
+    snapshotsRetentionCount: null
     # Maximum time (seconds) the CronJob is allowed to run before K8s kills it (default: 8 hours).
     activeDeadlineSeconds: 28800
     # Extra CLI arguments to pass to the maintain command.

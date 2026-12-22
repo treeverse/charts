@@ -1,5 +1,10 @@
 # Changelog
 
+# 1.17.0
+:new: What's new:
+- Audit log maintenance CronJob: add `auditLog.maintenance.recordsRetentionDays`, `snapshotsRetentionDays` and `snapshotsRetentionCount`, passed as flags only when set (requires lakeFS Enterprise 1.116.0 or later)
+- Remove `auditLog.maintenance.retentionDays` and stop passing the deprecated `--retention-days`; the chart fails if it is still set (use `snapshotsRetentionDays`, or `extraArgs` on older images)
+
 # 1.16.9
 :new: What's new:
 - Update lakeFS Enterprise version to [1.116.0](https://docs.lakefs.io/releases/lakefs-enterprise/1.116.0/)

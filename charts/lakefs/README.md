@@ -128,6 +128,11 @@ secretKeys:
 
 ## Notable Chart Upgrades
 
+### Upgrading to chart version 1.17.0 (audit log maintenance CronJob)
+
+`auditLog.maintenance.retentionDays` was removed, and the chart no longer passes `--retention-days`: lakeFS Enterprise now ignores that flag. It controlled snapshot expiry, so set `auditLog.maintenance.snapshotsRetentionDays` instead (see also `recordsRetentionDays` and `snapshotsRetentionCount`). The chart fails to render if `retentionDays` is still set. The `audit_log.retention_days` config key is ignored as well; if you set it in `lakefsConfig`, move to `audit_log.records_retention_days` / `snapshots_retention_days`.
+These settings need lakeFS Enterprise 1.116.0 or later. On an older image, leave them unset and pass `extraArgs: ["--retention-days", "N"]` if you need a snapshot expiry other than the default 90 days.
+
 ### Upgrading from chart version 0.9.4 or lower
 
 Introducing changes to the [security model in lakeFS](https://docs.lakefs.io/posts/security_update.html)  
@@ -216,3 +221,6 @@ helm upgrade -f my-values.yaml my-lakefs lakefs/lakefs --set kv_upgrade=true
 | `enterprise.auth.scim.defaultUserGroup` | Group every user SCIM creates joins. It must exist and not be provisioned by the provider. Once the installation is set up, the server checks this at startup and refuses to start otherwise; a fresh install is checked from its next start.                                                                                                                                                        |                                     |
 | `enterprise.auth.scim.defaultGroupPolicy` | Policy attached to every group SCIM creates; a group SCIM adopts keeps its own policies and gains none. The policy must exist. Once the installation is set up, the server checks this at startup and refuses to start otherwise; a fresh install is checked from its next start. |                                     |
 | `enterprise.auth.scim.revokeCredentialsOnDeactivate` | Revoke a user's credentials when the provider deactivates the user.                                                                                                                                                                                                 | `false`                             |
+| `auditLog.maintenance.recordsRetentionDays` | Enterprise audit CronJob: passed as `--records-retention-days` when set. Drops audit records older than N days; 0 keeps all. Unset uses lakeFS `audit_log.records_retention_days`. | `null` |
+| `auditLog.maintenance.snapshotsRetentionDays` | Enterprise audit CronJob: passed as `--snapshots-retention-days` when set. Keeps snapshots younger than N days; 0 keeps none by age. Unset uses the lakeFS config default. | `null` |
+| `auditLog.maintenance.snapshotsRetentionCount` | Enterprise audit CronJob: passed as `--snapshots-retention-count` when set. Keeps at least the latest N snapshots (minimum 1). Unset uses the lakeFS config default. | `null` |

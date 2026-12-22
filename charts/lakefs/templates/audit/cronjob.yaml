@@ -1,4 +1,8 @@
 {{- if and (.Values.enterprise).enabled (.Values.auditLog).enabled (.Values.auditLog.maintenance).cronJob }}
+{{- $m := .Values.auditLog.maintenance }}
+{{- if hasKey $m "retentionDays" }}
+{{- fail "auditLog.maintenance.retentionDays was removed: it set snapshot expiry, and lakeFS Enterprise now ignores --retention-days. Use auditLog.maintenance.snapshotsRetentionDays (and recordsRetentionDays / snapshotsRetentionCount). On images without the new flags, pass extraArgs: [\"--retention-days\", \"N\"] instead." }}
+{{- end }}
 apiVersion: batch/v1
 kind: CronJob
 metadata:
@@ -37,9 +41,20 @@ spec:
                 - maintain
                 - -c
                 - /etc/lakefs/config.yaml
-                {{- if .Values.auditLog.maintenance.retentionDays }}
-                - --retention-days
-                - {{ .Values.auditLog.maintenance.retentionDays | quote }}
+                {{- /* Retention flags are passed only when a value is set. An unset key is
+                       missing or null depending on the Helm version (Helm 3 keeps null chart
+                       defaults), so test for nil rather than hasKey; an explicit 0 is passed. */}}
+                {{- if not (kindIs "invalid" $m.recordsRetentionDays) }}
+                - --records-retention-days
+                - {{ $m.recordsRetentionDays | toString | quote }}
+                {{- end }}
+                {{- if not (kindIs "invalid" $m.snapshotsRetentionDays) }}
+                - --snapshots-retention-days
+                - {{ $m.snapshotsRetentionDays | toString | quote }}
+                {{- end }}
+                {{- if not (kindIs "invalid" $m.snapshotsRetentionCount) }}
+                - --snapshots-retention-count
+                - {{ $m.snapshotsRetentionCount | toString | quote }}
                 {{- end }}
                 {{- with .Values.auditLog.maintenance.extraArgs }}
                 {{- toYaml . | nindent 16 }}
