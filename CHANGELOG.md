@@ -1,5 +1,9 @@
 # Changelog
 
+# 1.17.1
+:new: What's new:
+- Update lakeFS community version to [1.89.1](https://github.com/treeverse/lakeFS/releases/tag/v1.89.1)
+
 # 1.17.0
 :new: What's new:
 - Audit log maintenance CronJob: add `auditLog.maintenance.recordsRetentionDays`, `snapshotsRetentionDays` and `snapshotsRetentionCount`, passed as flags only when set (requires lakeFS Enterprise 1.116.0 or later)
