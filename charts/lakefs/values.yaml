@@ -28,7 +28,7 @@ image:
   community:
     tag: "1.89.1"
   enterprise:
-    tag: "1.116.0"
+    tag: "1.117.0"
   privateRegistry:
     # Optional. lakeFS Enterprise images are public, so no token is required.
     # Only needed when mirroring the images into your own private registry.
